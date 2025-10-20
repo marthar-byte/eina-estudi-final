@@ -1,0 +1,249 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{color-scheme:light}
+.btn{padding:.5rem 1rem;border-radius:1rem;box-shadow:0 1px 2px rgba(0,0,0,.05);font-size:.875rem;font-weight:500;transition:all .2s}
+.btn-primary{background:#fe7a7a;color:#fff}
+.btn-ghost{background:transparent}
+.btn-secondary{background:#e5e7eb}
+.btn-success{background:#16a34a;color:#fff}
+.btn-danger{background:#dc2626;color:#fff}
+.card{border-radius:1rem;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:1.25rem}
+.chip{display:inline-flex;gap:.25rem;align-items:center;padding:.25rem .75rem;border-radius:9999px;font-size:.75rem;font-weight:600;background:#f3f4f6}
+.title{font-size:1.5rem;font-weight:700}
+.subtitle{font-size:.875rem;color:#6b7280}
+.answer{border:1px solid #e5e7eb;border-radius:.75rem;padding:.75rem;cursor:pointer;transition:all .2s}
+.answer.selected{outline:2px solid #111827}
+.answer.correct{background:#dcfce7;border-color:#86efac}
+.answer.wrong{background:#fee2e2;border-color:#fca5a5}
+.index-btn{width:2.25rem;height:2.25rem;border-radius:9999px;font-size:.875rem;font-weight:700}
+.index-gray{background:#e5e7eb;color:#374151}
+.index-blue{background:#bfdbfe;color:#1e3a8a}
+.index-green{background:#16a34a;color:#fff}
+.index-red{background:#dc2626;color:#fff}
+.section{display:block}
+header .right{display:flex;align-items:center;gap:.75rem}
+.seminar-badge{padding:.15rem .5rem;border-radius:.5rem;font-weight:600;font-size:.75rem}
+.switch { position: relative; width: 48px; height: 28px; }
+.switch input { display: none; }
+.switch .slider {
+  position: absolute; inset: 0;
+  background: #e5e7eb; border-radius: 9999px;
+  transition: background .2s, box-shadow .2s;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.06);
+}
+.switch .knob {
+  position: absolute; top: 2px; left: 2px;
+  width: 24px; height: 24px; border-radius: 9999px;
+  background: #fff; transition: transform .2s;
+  box-shadow: 0 1px 2px rgba(0,0,0,.15), 0 0 0 1px rgba(0,0,0,.06);
+}
+.switch input:checked + .slider { background: #34c759; }
+.switch input:checked + .slider .knob { transform: translateX(20px); }
+
+/* ========== Botonera de seminaris ========== */
+.grid-sems{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:.75rem;
+}
+.btn-seminar{
+  display:flex; align-items:center; justify-content:space-between;
+  border:1px solid transparent; border-radius:.75rem;
+  padding:.75rem 1rem; background:#f9fafb; transition:transform .1s, box-shadow .2s, border-color .2s;
+}
+.btn-seminar:hover{ transform:translateY(-1px); box-shadow:0 2px 6px rgba(0,0,0,.08) }
+.btn-seminar .name{ font-weight:600 }
+.btn-seminar .count{ background:#eef2f7 }
+
+/* ========== Chips / botons seleccionables ========== */
+.chips-wrap{ display:flex; flex-wrap:wrap; gap:.5rem }
+.chip-btn{
+  display:inline-flex; align-items:center; gap:.5rem;
+  border:1px solid #e5e7eb; border-radius:9999px; padding:.35rem .7rem;
+  background:#fff; font-size:.875rem; transition:all .15s;
+}
+.chip-btn.active{ background:#111827; color:#fff; border-color:#111827 }
+.chip-btn .chip{ background:#f3f4f6 }
+
+/* ========== Llista vertical ========== */
+.stack-v{ display:flex; flex-direction:column; gap:.75rem }
+.stack-v .item{ border:1px solid #e5e7eb; border-radius:.75rem; padding:.75rem }
+
+/* ========== Segmented control (toggle 5/10) ========== */
+.segmented{
+  display:inline-flex; border:1px solid #e5e7eb; border-radius:9999px; padding:2px;
+  background:#fff;
+}
+.segmented > button{
+  border:0; background:transparent; padding:.3rem .8rem; border-radius:9999px; cursor:pointer;
+  font-weight:600; font-size:.875rem;
+}
+.segmented > button.on{ background:#111827; color:#fff }
+
+/* ========== Millores dark mode (contrast i llegibilitat) ========== */
+:root[data-theme="dark"]{ color-scheme: dark }
+[data-theme="dark"] body{ background:#0b0b0d; color:#f3f4f6 }
+[data-theme="dark"] .card{ background:rgba(20,20,22,.92); backdrop-filter:saturate(180%) blur(12px); color:#f7f7fb; box-shadow:0 1px 10px rgba(0,0,0,.6) }
+[data-theme="dark"] .subtitle{ color:#c9ced6 }
+[data-theme="dark"] .btn-seminar{ background:#1a1a1d; border-color:#2a2a2e }
+[data-theme="dark"] .chip-btn{ background:#0f0f12; border-color:#2a2a2e; color:#e9edf3 }
+[data-theme="dark"] .chip-btn.active{ background:#0a84ff; border-color:#0a84ff; color:#fff }
+[data-theme="dark"] .segmented{ background:#141417; border-color:#2a2a2e }
+[data-theme="dark"] .segmented > button.on{ background:#0a84ff; color:#fff }
+[data-theme="dark"] .stack-v .item{ border-color:#2a2a2e }
+[data-theme="dark"] .chip{ background:#232327 }
+[data-theme="dark"] .answer{ background:#1c1c1e; border-color:#2c2c2e }
+[data-theme="dark"] .answer.selected{ outline-color:#0a84ff }
+[data-theme="dark"] .answer.correct{ background:#0f3f2c; border-color:#0b6b3a }
+[data-theme="dark"] .answer.wrong{ background:#4a1a1a; border-color:#7f1d1d }
+
+/* Reforç llegibilitat dark mode */
+:root[data-theme="dark"]{ color-scheme: dark }
+[data-theme="dark"] body{ background:#0b0b0d; color:#f1f5f9 }
+[data-theme="dark"] .card{ background:rgba(16,16,18,.94); color:#f8fafc; box-shadow:0 1px 10px rgba(0,0,0,.65) }
+[data-theme="dark"] .subtitle{ color:#cbd5e1 }
+[data-theme="dark"] .chip-btn{ background:#0f1115; border-color:#273043; color:#e5e7eb }
+[data-theme="dark"] .chip-btn.active{ background:#0a84ff; border-color:#0a84ff; color:#fff }
+[data-theme="dark"] .segmented{ background:#13151a; border-color:#273043 }
+[data-theme="dark"] .segmented > button.on{ background:#0a84ff; color:#fff }
+[data-theme="dark"] .stack-v .item{ border-color:#273043 }
+[data-theme="dark"] .legend{ color:#e5e7eb }
+
+/* Llista de respostes al repositori de preguntes */
+.answers-list{ list-style:none; padding-left:0; display:flex; flex-direction:column; gap:.4rem }
+.ans-li{
+  border:1px solid #e5e7eb; border-radius:.5rem; padding:.4rem .6rem;
+  background:#fff; font-size:.9rem;
+}
+.ans-li.correct{
+  background:#e8f7ed; border-color:#16a34a; color:#065f46; /* verd visible */
+  font-weight:600;
+}
+/* Dark */
+[data-theme="dark"] .ans-li{ background:#17191f; border-color:#273043; color:#e5e7eb }
+[data-theme="dark"] .ans-li.correct{ background:#0d2f1f; border-color:#22c55e; color:#d1fae5 }
+
+/* Llegenda (repositori d’errades) */
+.legend{ display:inline-flex; align-items:center; gap:.4rem; padding:.25rem .5rem; border:1px solid #e5e7eb; border-radius:9999px; background:#fff; font-size:.8rem }
+.legend-dot{ width:.75rem; height:.75rem; border-radius:50% }
+[data-theme="dark"] .legend{ background:#0f1115; border-color:#273043 }
+
+
+/* Llista de respostes al repositori de preguntes (correcte en verd) */
+.answers-list{ list-style:none; padding-left:0; display:flex; flex-direction:column; gap:.4rem }
+.ans-li{
+  border:1px solid #e5e7eb; border-radius:.5rem; padding:.4rem .6rem;
+  background:#fff; font-size:.9rem;
+}
+.ans-li.correct{
+  background:#e8f7ed; border-color:#16a34a; color:#065f46; font-weight:600;
+}
+[data-theme="dark"] .ans-li{ background:#17191f; border-color:#273043; color:#e5e7eb }
+[data-theme="dark"] .ans-li.correct{ background:#0d2f1f; border-color:#22c55e; color:#d1fae5 }
+
+/* Llegenda per repositori d’errades */
+.legend{ display:inline-flex; align-items:center; gap:.4rem; padding:.25rem .5rem; border:1px solid #e5e7eb; border-radius:9999px; background:#fff; font-size:.8rem }
+.legend-dot{ width:.75rem; height:.75rem; border-radius:50% }
+[data-theme="dark"] .legend{ background:#0f1115; border-color:#273043 }
+
+/* Targetes de seminaris amb paperera a baix dreta */
+.grid-sems{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:1rem;
+}
+
+.seminar-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  border:1px solid #e5e7eb;
+  border-radius:1rem;
+  padding:2.5rem 1rem 1.5rem;
+  background:#fff;
+  transition:all .15s ease;
+  box-shadow:0 1px 3px rgba(0,0,0,.08);
+}
+.seminar-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 3px 8px rgba(0,0,0,.12);
+}
+
+/* Nom central */
+.center-btn{
+  background:none;
+  border:none;
+  font-size:1.05rem;
+  font-weight:600;
+  cursor:pointer;
+  color:inherit;
+  text-align:center;
+  padding:.3rem .5rem;
+}
+.center-btn:hover{text-decoration:underline;}
+
+/* Número de preguntes (a dalt esquerra) */
+.top-info{
+  position:absolute;
+  top:.6rem;
+  left:.6rem;
+}
+.top-info .count{
+  background:#f3f4f6;
+  font-size:.8rem;
+  font-weight:600;
+  padding:.25rem .5rem;
+  border-radius:.75rem;
+}
+
+/* Paperera (a baix dreta) */
+.bottom-info.right{
+  position:absolute;
+  bottom:.6rem;
+  right:.6rem;
+}
+
+/* Icona paperera */
+.btn-icon{
+  border:1px solid #e5e7eb;
+  background:#fff;
+  border-radius:.5rem;
+  padding:.3rem .5rem;
+  font-size:1rem;
+  line-height:1;
+  cursor:pointer;
+  transition:box-shadow .15s, transform .05s, background .15s, border-color .15s, color .15s;
+}
+.btn-icon:hover{ box-shadow:0 1px 4px rgba(0,0,0,.12) }
+.btn-icon:active{ transform:translateY(1px) }
+.btn-icon.delete:hover{ background:#fee2e2; border-color:#dc2626; color:#dc2626; }
+
+/* Dark mode */
+[data-theme="dark"] .seminar-card{
+  background:#1a1a1e;
+  border-color:#2a2a2e;
+  color:#f3f4f6;
+  box-shadow:0 1px 5px rgba(0,0,0,.5);
+}
+[data-theme="dark"] .seminar-card:hover{
+  background:#222226;
+}
+[data-theme="dark"] .top-info .count{
+  background:#2a2a2e;
+  color:#e5e7eb;
+}
+[data-theme="dark"] .btn-icon{
+  background:#0f1115;
+  border-color:#273043;
+  color:#e5e7eb;
+}
+[data-theme="dark"] .btn-icon.delete:hover{
+  background:#3f0d0d;
+  border-color:#ef4444;
+  color:#fca5a5;
+}
+
